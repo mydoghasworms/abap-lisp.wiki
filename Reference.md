@@ -8,11 +8,23 @@ The ABAP Lisp interpreter utilizes elements of both Scheme and Common Lisp, but 
 
 For example, the way truth is represented in ABAP Lisp follows more closely the Common Lisp interpretation, i.e. there is no `false` (#f) symbol. Instead, false is represented by `nil`. All other values, include `true` are taken to mean the opposite of `nil`.
 
-Input to the 
+Input to the interpreter consists of a series of expressions (which can be nested). The basic input consists of symbols, numbers and strings, which can be ordered and combined in lists, which are demarcated by parentheses.
+
+As in all Lisps, function calls consist of a list where the first symbol is evaluated to a function, and consecutive elements are taken as the arguments to which the function is applied. To prevent a list from being evaluated, it can be quoted (see below).
+
+The following is an example of valid ABAP Lisp:
+
+    (define a 20)
+    (define (add-to-a x) (+ a x))
+    (add-to-a 100) -> 120
+
+### Comments
+
+Not supported yet. To be implemented with [Issue 3](../issues/3).
 
 ### Syntactic Shortcuts
 
-The only special syntactic form is the `quote` shortcut, which is represented by a single quote `'` in front of an element. So putting `'` in front of a list, causes the list to be returned without evaluating it as a function application:
+The only special syntactic form at present is the `quote` shortcut, which is represented by a single quote `'` in front of an element. So putting `'` in front of a list, causes the list to be returned without evaluating it as a function application:
 
     '(a b c)
 
@@ -21,10 +33,18 @@ The only special syntactic form is the `quote` shortcut, which is represented by
 The basic element in the ABAP Lisp environment is referred to hereafter as an element or `Element`. This can be anything: A number, symbol, cell list etc. Other types of elements are specializations of the element. Specifically, the following element types are currently defined in the interpreter:
 
 Element Type | Description | Examples
----|---
+---|---|---
 Symbol | Alphanumeric name | aardvark
 Number | Any number | 20, -5, 1.9232E4
 String | A String | "The friendly dog"
+Cell   | An element of a List | ( 1 )*
+Lambda | A function | (lambda (n) (+ n 1))
+Native | A built-in function | `cons`, `length` etc.
+Hash   | Key-value map for fast look-ups | 
+
+There are more types relating to integration with ABAP, which are described further on.
+
+_* You cannot really see a cell; it is the item that holds a reference to an element and the next item in the list._
 
 ## Built-in functions
 
