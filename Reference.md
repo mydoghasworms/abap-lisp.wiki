@@ -66,7 +66,7 @@ Function | Result | Description | Inputs
 `null?` | `true` or `nil` | An alias for `nil?` added for compatibility with Scheme-based tests | An element
 `equal?` | `true` or `nil` | Tests if the given arguments are equal (either by symbol or number) or, in the case of a list, whether it is the same list | Two elements
 
-The following functions are special symbols understood by the interpreter, but not defined as first-class functions (in other words), they cannot be passed as arguments or returned by functions.
+The following functions are special symbols understood by the interpreter, but not defined as first-class functions. In other words, they cannot be passed as arguments or returned by functions.
 
 Function | Result | Description | Inputs
 ---|---|---|---
