@@ -86,6 +86,20 @@ Function | Result | Description | Inputs
 `hash-insert` | nil | Insert an entry by key | Hash, Element (key), Element (value)
 `hash-remove` | nil | Remove an entry by key | Hash, Element (key)
 
+**Example:**
+
+```scheme
+(define h1 (make-hash '(dog "bow-wow" cat "meow" kennel (dog cat hedgehog))))
+h1                                  ;; -> <Hash>
+(hash-keys h1)                      ;; -> ( dog cat kennel )
+(hash-get h1 'kennel)               ;; -> ( dog cat hedgehog )
+(hash-remove h1 'kennel)            ;; -> nil
+(hash-get h1 'sparrow)              ;; -> nil
+(hash-insert h1 'sparrow "whoosh")  ;; -> nil
+(hash-get h1 'sparrow)              ;; -> whoosh
+(hash-keys h1)                      ;; -> ( dog cat sparrow )
+```
+
 ### ABAP-integration functions
 
 The following functions
