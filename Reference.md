@@ -78,7 +78,13 @@ Function | Result | Description | Inputs
 
 ### Hash-related functions
 
-The following functions deal with Hash types
+Function | Result | Description | Inputs
+---|---|---|---
+`make-hash` | Hash | Create hash from list of alternating key/value pairs | List
+`hash-keys` | List | Returns keys of hash as list of symbols | Hash
+`hash-get` | Element or `nil` | Returns entry of hash by key or `nil` if key not in table | Hash, Element (key)
+`hash-insert` | nil | Insert an entry by key | Hash, Element (key), Element (value)
+`hash-remove` | nil | Remove an entry by key | Hash, Element (key)
 
 ### ABAP-integration functions
 
