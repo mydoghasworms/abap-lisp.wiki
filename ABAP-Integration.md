@@ -22,12 +22,23 @@ When used on elementary types of data, the `ab-get` function will return the imm
 (ab-get mandt)       ;; Returns value of mandt
 ```
 
-When used on any complex types, i.e. structures, tables or function module interfaces, the second argument to `ab-get` or `ab-set` must be an identifier to access the necessary part of the data. In the case of structures or function module interfaces, the argument, either a string or symbol, identifies the field name or parameter respectively.
+When used on any complex types, i.e. structures, tables or function module interfaces, the second argument to `ab-get` or `ab-set` must be an identifier to access the necessary part of the data. In the case of structures or function module interfaces, the argument, either a string or symbol, identifies the field name or parameter respectively. The following example shows accessing structure fields:
+
+```scheme
+(define t005g (ab-data "T005G"))
+(ab-set t005g "LAND1" "ZA")       ;; Set field "LAND1" to "ZA"
+(ab-get t005g "LAND1")            ;; Return the value of field "LAND1"
+```
 
 In the case of a table, the identifier argument is used to access an existing row of the table. In the case of standard tables, a numeric argument will read the corresponding table entry by index. A hash-map value will be used to form a `WHERE` clause to read the table. In the case of a sorted table, a hash-map identifier will be used to read the table by key. (2015-07-09 only reading standard table by index works at this point).
 
 Two other functions exist for setting and getting ABAP data. These are `ab-set-value` and `ab-get-value`. In contrast to the `ab-get` and `ab-set` functions, these functions map ABAP data to LISP structures and vice versa. (They also do not support function parameters; not yet anyway). While elementary values are mapped with basic types, structures are mapped to single-level lists with values in the sequence of the structure element, while tables are represented by nested lists, with the inner lists representing rows of the table.
 
+```scheme
+(define t005g (ab-data "T005G"))
+(ab-set-value t005g '("000" "ZA" "ABC" "JHB")) ;; Set values of T005G as a list with sequence of fields
+(ab-get-value t005g)                           ;; Return values of T005G as a list
+```
 The `ab-set-value` and `ab-get-value` are not recommended for large structures or tables with many rows.
 
 ## Calling functions
