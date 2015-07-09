@@ -26,6 +26,10 @@ When used on any complex types, i.e. structures, tables or function module inter
 
 In the case of a table, the identifier argument is used to access an existing row of the table. In the case of standard tables, a numeric argument will read the corresponding table entry by index. A hash-map value will be used to form a `WHERE` clause to read the table. In the case of a sorted table, a hash-map identifier will be used to read the table by key. (2015-07-09 only reading standard table by index works at this point).
 
+Two other functions exist for setting and getting ABAP data. These are `ab-set-value` and `ab-get-value`. In contrast to the `ab-get` and `ab-set` functions, these functions map ABAP data to LISP structures and vice versa. (They also do not support function parameters; not yet anyway). While elementary values are mapped with basic types, structures are mapped to single-level lists with values in the sequence of the structure element, while tables are represented by nested lists, with the inner lists representing rows of the table.
+
+The `ab-set-value` and `ab-get-value` are not recommended for large structures or tables with many rows.
+
 ## Calling functions
 
 The following code shows an example of calling a function module and accessing its parameters:
